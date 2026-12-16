@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QRetro · Generador de códigos QR</title>
+  <meta name="description" content="Crea códigos QR de enlaces o texto, elige el color y descarga una imagen PNG o SVG.">
+  <link rel="icon" href="./assets/qretro.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/style.css">
+  <script type="module" src="./assets/app.js"></script>
+</head>
+<body>
+  <main id="home" class="welcome">
+    <form id="composer" class="intro" method="post" autocomplete="off">
+      <h1 class="brand"><img src="./assets/qretro.svg" alt="" width="24" height="24">QRetro</h1>
+      <label for="content">Convierte un enlace o texto en un código QR</label>
+      <textarea id="content" rows="4" placeholder="Pega un enlace o escribe un texto…" spellcheck="false"
+                aria-describedby="message" required></textarea>
+      <p id="message" role="alert"></p>
+      <div class="actions">
+        <button id="paste" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-3"/></svg>
+          Pegar
+        </button>
+        <button class="primary" id="generate" type="submit" disabled>
+          Generar QR
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </button>
+      </div>
+      <nav class="links" aria-label="Herramientas">
+        <button class="link" id="example" type="button">Probar ejemplo</button>
+        <button class="link theme" type="button">Modo oscuro</button>
+        <button class="link" id="help" type="button">Cómo funciona</button>
+      </nav>
+      <p id="privacy" class="muted" role="status">Cargando el generador…</p>
+      <noscript>Activa JavaScript para generar y descargar el QR.</noscript>
+    </form>
+    <footer>
+      <p>QRetro · Generador de códigos QR</p>
+      <nav class="links" aria-label="Proyecto">
+        <a href="https://github.com/ericantoniovibecoding/QRetro#readme" target="_blank" rel="noreferrer">Documentación</a>
+        <a href="https://github.com/ericantoniovibecoding/QRetro/issues/new" target="_blank" rel="noreferrer">Informar de un error</a>
+      </nav>
+    </footer>
+  </main>
+
+  <main id="editor" hidden>
+    <header>
+      <button class="brand" id="back" aria-label="Volver al inicio">
+        <img src="./assets/qretro.svg" alt="" width="24" height="24">QRetro
+      </button>
+      <div class="tools">
+        <button class="link theme">Modo oscuro</button>
+        <button id="new">Nuevo QR</button>
+        <button id="download" class="primary">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+          <span>Descargar</span> <span id="extension">PNG</span>
+        </button>
+      </div>
+    </header>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="heading">
+        <h1 id="heading" tabindex="-1">Personalizar QR</h1>
+        <div class="group">
+          <div class="row"><h2>Contenido</h2><button class="link" id="edit">Editar texto</button></div>
+          <p id="summary" dir="auto"></p>
+        </div>
+        <div class="group">
+          <div class="row"><h2 id="colors">Color del código</h2><button class="link" id="reset">Restablecer</button></div>
+          <div class="swatches" id="palette" role="group" aria-labelledby="colors"></div>
+        </div>
+        <div class="group">
+          <h2 id="formats">Formato de descarga</h2>
+          <div class="choices" id="format" role="group" aria-labelledby="formats">
+            <button aria-pressed="true">PNG</button>
+            <button aria-pressed="false">SVG</button>
+          </div>
+          <label for="size">Tamaño de la imagen</label>
+          <select id="size">
+            <option value="512">512 × 512 px</option>
+            <option value="1024" selected>1024 × 1024 px</option>
+            <option value="2048">2048 × 2048 px</option>
+          </select>
+        </div>
+        <p class="muted">Prueba el QR con la cámara del móvil antes de imprimirlo.</p>
+      </section>
+      <section class="preview" aria-label="Vista previa">
+        <canvas id="qr" role="img" aria-label="Código QR del contenido introducido"></canvas>
+        <p id="dimensions" class="muted" role="status"></p>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">Cómo funciona QRetro</h2>
+    <ol>
+      <li>Pega un enlace completo, por ejemplo <b>https://ejemplo.com</b>, o escribe un texto.</li>
+      <li>Pulsa <b>Generar QR</b> y elige un color y un tamaño.</li>
+      <li>Descarga el archivo en <b>PNG</b> para compartirlo o en <b>SVG</b> para ampliarlo sin perder calidad.</li>
+    </ol>
+    <p>El contenido queda dentro del QR. Cualquiera que lo escanee podrá leerlo.</p>
+    <form method="dialog"><button class="primary">Entendido</button></form>
+  </dialog>
+</body>
+</html>

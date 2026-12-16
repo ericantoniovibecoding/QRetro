@@ -1,0 +1,20 @@
+# Python y entornos locales
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+.pytest_cache/
+
+# Códigos descargados y archivos de la versión anterior
+qr.png
+codigo_qr.png
+QRetro*.png
+QRetro*.svg
+GeneradorQR/static/*.png
+
+# Editor y sistema
+.vscode/
+.DS_Store
+Thumbs.db
