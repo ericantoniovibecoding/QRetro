@@ -47,15 +47,6 @@ $("example").onclick = () => {
 };
 $("help").onclick = () => $("guide").showModal();
 
-const themes = document.querySelectorAll(".theme");
-for (const button of themes) {
-  button.onclick = () => {
-    const dark = document.documentElement.dataset.theme !== "dark";
-    document.documentElement.dataset.theme = dark ? "dark" : "light";
-    for (const toggle of themes) toggle.textContent = dark ? "Modo claro" : "Modo oscuro";
-  };
-}
-
 $("composer").onsubmit = async event => {
   event.preventDefault();
   if (input.readOnly || !validate()) return;

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentación de QRetro</title>
+  <meta name="description" content="Aprende a crear, personalizar, comprobar y descargar códigos QR en PNG o SVG con QRetro.">
+  <link rel="icon" href="./assets/qretro.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/style.css">
+  <link rel="stylesheet" href="./assets/documentacion.css">
+  <script defer src="./assets/theme.js"></script>
+</head>
+<body>
+  <main>
+    <nav aria-label="Navegación">
+      <a href="./" data-theme-link>← Volver a QRetro</a>
+      <button class="link theme" type="button" hidden>Modo oscuro</button>
+    </nav>
+    <h1><img src="./assets/qretro.svg" width="28" height="28" alt="">Documentación de QRetro</h1>
+    <p>QRetro convierte un enlace o un texto en un código QR. Puedes probarlo con la cámara del móvil antes de descargar la imagen.</p>
+
+    <section class="start">
+      <div>
+        <h2>Cómo crear tu primer QR</h2>
+        <ol>
+          <li>En la <a href="./" data-theme-link>portada</a>, pulsa <strong>Probar ejemplo</strong> o pega un enlace completo, como <code>https://ejemplo.com</code>.</li>
+          <li>Pulsa <strong>Generar QR</strong>. Con el teclado puedes usar <span class="shortcut"><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span> o <span class="shortcut"><kbd>⌘</kbd> + <kbd>Enter</kbd></span> en Mac.</li>
+          <li>Elige el color, el formato y el tamaño. En el móvil, los ajustes están debajo del código.</li>
+          <li>Escanea la vista previa y comprueba el destino. Pulsa <strong>Descargar</strong> para guardar la imagen.</li>
+        </ol>
+      </div>
+      <figure>
+        <img src="./assets/ejemplo.svg" alt="Código QR de ejemplo que lleva al repositorio de QRetro" width="168" height="168">
+        <figcaption>Escanéalo para abrir el <a href="https://github.com/ericantoniovibecoding/QRetro">repositorio de QRetro</a>.</figcaption>
+      </figure>
+    </section>
+
+    <h2>Personalizar el diseño</h2>
+    <p>Elige negro, azul, verde, morado o granate. El fondo del QR siempre será blanco, incluso si activas el <strong>Modo oscuro</strong> de la interfaz.</p>
+    <ul>
+      <li><strong>Editar texto</strong> te permite corregir el contenido y mantener el diseño.</li>
+      <li><strong>Restablecer</strong> recupera el negro, el formato PNG y el tamaño de 1024 × 1024 px.</li>
+      <li><strong>Nuevo QR</strong> borra el texto actual y recupera el diseño inicial.</li>
+    </ul>
+
+    <h2>¿Qué formato elijo?</h2>
+    <p><strong>PNG</strong> funciona bien en mensajes, documentos y presentaciones. Puedes elegir 512, 1024 o 2048 píxeles por lado.</p>
+    <p><strong>SVG</strong> permite ampliar el código sin que los bordes pierdan nitidez. Es útil para carteles y otros trabajos de impresión.</p>
+    <p>Conserva el margen blanco del archivo. Antes de imprimir varias copias, escanea una prueba al tamaño final.</p>
+
+    <h2>Preguntas frecuentes</h2>
+    <details>
+      <summary>¿Qué hago si el botón Pegar no funciona?</summary>
+      <p>Haz clic dentro del cuadro de texto y usa <kbd>Ctrl</kbd> + <kbd>V</kbd> o <kbd>⌘</kbd> + <kbd>V</kbd>. En el móvil, mantén pulsado el cuadro y elige <strong>Pegar</strong>.</p>
+    </details>
+    <details>
+      <summary>¿Por qué mi móvil muestra texto en vez de abrir una web?</summary>
+      <p>QRetro codifica lo que escribes. Incluye <code>https://</code> al principio de la dirección, vuelve a generar el código y comprueba el enlace.</p>
+    </details>
+    <details>
+      <summary>¿Cuánto texto cabe?</summary>
+      <p>QRetro admite hasta 2300 bytes en UTF-8. La letra «a» ocupa un byte, «á» ocupa dos y «🌍» ocupa cuatro. Si el QR resulta difícil de leer, prueba con un texto más corto.</p>
+    </details>
+    <details>
+      <summary>¿Puedo cambiar el enlace de un QR ya impreso?</summary>
+      <p>El enlace queda dentro del dibujo. Si cambias la dirección, tendrás que generar el QR de nuevo y sustituir la imagen anterior.</p>
+    </details>
+
+    <h2>Privacidad</h2>
+    <p>En la web pública, el navegador genera el QR sin enviar el texto a un servicio externo. Si usas Flask, el texto se procesa en el servidor local de tu ordenador. QRetro no guarda un historial.</p>
+    <p>Quien tenga la imagen podrá leer el contenido. Comprueba qué estás compartiendo antes de publicarla.</p>
+
+    <h2>El proyecto</h2>
+    <p>La web usa HTML, CSS y JavaScript. La versión local genera la cuadrícula del QR con Python y Flask. GitHub Actions publica la web en GitHub Pages.</p>
+    <div class="technologies">
+      <img src="./assets/vendor/devicon/html5.svg" width="30" height="30" alt="HTML5" title="HTML5">
+      <img src="./assets/vendor/devicon/css3.svg" width="30" height="30" alt="CSS3" title="CSS3">
+      <img src="./assets/vendor/devicon/javascript.svg" width="30" height="30" alt="JavaScript" title="JavaScript">
+      <img src="./assets/vendor/devicon/python.svg" width="30" height="30" alt="Python" title="Python">
+      <img src="./assets/vendor/devicon/flask.svg" width="30" height="30" alt="Flask" title="Flask">
+      <img src="./assets/vendor/devicon/githubactions.svg" width="30" height="30" alt="GitHub Actions" title="GitHub Actions">
+    </div>
+    <p class="credits">Iconos de <a href="https://github.com/devicons/devicon/tree/v2.17.0">Devicon</a>.</p>
+    <div class="project">
+      <a href="https://github.com/ericantoniovibecoding/QRetro">Ver código</a>
+      <a href="https://github.com/ericantoniovibecoding/QRetro/blob/main/docs/local/README.md">Usar QRetro en tu ordenador</a>
+      <a href="https://github.com/ericantoniovibecoding/QRetro/issues/new">Informar de un error</a>
+    </div>
+    <footer><a href="./" data-theme-link>← Volver a QRetro</a></footer>
+  </main>
+</body>
+</html>

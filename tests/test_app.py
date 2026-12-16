@@ -21,6 +21,17 @@ class QRetroTests(unittest.TestCase):
         with self.client.get("/assets/encoder.js") as encoder:
             self.assertEqual(encoder.data, (ROOT / "GeneradorQR/encoder.js").read_bytes())
 
+    def test_documentation(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="./documentacion.html"', html)
+        with self.client.get("/documentacion.html") as page:
+            self.assertEqual(page.status_code, 200)
+            self.assertEqual(page.data, (ROOT / "documentacion.html").read_bytes())
+            self.assertIn(b'href="./"', page.data)
+        for asset in ("theme.js", "documentacion.css", "ejemplo.svg"):
+            with self.client.get("/assets/" + asset) as response:
+                self.assertEqual(response.status_code, 200)
+
     def test_matrix(self):
         for text in ("https://ejemplo.com", "¡Hola! 🌍", "a" * 2300):
             with self.subTest(text=text[:20]):

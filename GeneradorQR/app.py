@@ -16,6 +16,11 @@ def inicio():
     return send_from_directory(ROOT, "index.html")
 
 
+@app.get("/documentacion.html")
+def documentacion():
+    return send_from_directory(ROOT, "documentacion.html")
+
+
 @app.get("/assets/encoder.js")
 def motor_local():
     # La interfaz es la misma que en Pages. Aquí el cálculo se hace en Python.
